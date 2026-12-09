@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A_n$ be the set of permutations $w\\in S_n$ whose first $t$ entries permute $\\{1,\\ldots,t\\}$ and whose remaining entries permute $\\{t+1,\\ldots,n\\}$.",
+      "id": "source-domain",
+      "lean_fragment": "def PSWBruhatTarget.A (n : ℕ) (w : List ℕ) : Prop :=\n  IsPerm n w ∧ (w.take (n / 2)).Perm (List.range' 1 (n / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four base values of $f_4$ are $1234\\mapsto1234$, $1243\\mapsto1432$, $2134\\mapsto3214$, and $2143\\mapsto3412$.",
+      "id": "base-map",
+      "lean_fragment": "def PSWBruhatTarget.f4 (w : List ℕ) : List ℕ :=\n  if w = [1, 2, 3, 4] then [1, 2, 3, 4]\n  else if w = [1, 2, 4, 3] then [1, 4, 3, 2]\n  else if w = [2, 1, 3, 4] then [3, 2, 1, 4]\n  else if w = [2, 1, 4, 3] then [3, 4, 1, 2]\n  else w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator $\\operatorname{inss}_s$ inserts the new maximum in position $s$ and swaps successive pairs in the suffix of old entries after it.",
+      "id": "insertion",
+      "lean_fragment": "def PSWBruhatTarget.inss (q : ℕ) (w : List ℕ) : List ℕ :=\n  w.take (q - 1) ++ (w.length + 1) :: swapPairs (w.drop (q - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For odd $n$ with $n-1=2k$, the algorithm sets $f_n(w)=\\operatorname{inss}_{2(r-k)-1}(f_{n-1}(a))$.",
+      "id": "odd-step",
+      "lean_fragment": "        let p := w.idxOf (m + 1) + 1\n        let a := w.eraseIdx (p - 1)\n        if m % 2 = 0 then inss (2 * (p - m / 2) - 1) (f m a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For even $n$ with $n-1=2k+1$, it sets $f_n(w)=\\operatorname{inss}_{2(r-k-1)}((f_{n-1}(a^{RU}))^{RU})$. Here $RU$ on words of size $m$ reverses the positions and replaces every value $v$ by $m+1-v$.",
+      "id": "even-step",
+      "lean_fragment": "        else inss (2 * (p - m / 2 - 1)) (RU m (f m (RU m a)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each $1\\le p,q\\le n$, the first $p$ entries of $w$ contain at most as many values at least $q$ as the first $p$ entries of $f_n(w)$.",
+      "id": "strong-bruhat",
+      "lean_fragment": "def PSWBruhatTarget.rank (w : List ℕ) (p q : ℕ) : ℕ :=\n  ((w.take p).filter (fun v => decide (q ≤ v))).length\n\n/-- Strong Bruhat order, expressed by the prefix rank criterion. -/\ndef PSWBruhatTarget.BruhatLE (n : ℕ) (x y : List ℕ) : Prop :=\n  IsPerm n x ∧ IsPerm n y ∧ ∀ p q : ℕ, rank x p q ≤ rank y p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\ge4$ and every $w\\in A_n$, $w\\le f_n(w)$ in the strong Bruhat order.",
+      "id": "conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ∀ w : List ℕ, PSWBruhatTarget.A n w →\n    PSWBruhatTarget.BruhatLE n w (PSWBruhatTarget.f n w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sihong Pan, Mark Skandera and Jiayuan Wang, Permanental Inequalities and Unit Interval Orders, EPTCS 445 (2026), pp. 139–147, DOI 10.4204/EPTCS.445.17, arXiv:2606.13162v1.",
+      "id": "source-attribution",
+      "lean_fragment": "/-- Pan–Skandera–Wang, Conjecture 7.8, over the domain of Algorithm 7.5. -/\ndef wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c43d3d1e7c465c58ee965018df08f1a65ff1949d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target transcribes Algorithm 7.5 for one-line words and expresses the strong Bruhat comparison by the prefix rank criterion for every admissible size and input.",
+      "credit": "Sihong Pan, Mark Skandera and Jiayuan Wang posed Conjecture 7.8 in 2026 and stated the range through n = 13 in Theorem 7.7. TrureTuring separately records a full formal proof in D5.S3.Combinatorics.PanSkanderaWangBruhat.result.",
+      "motivation": "By Theorem 7.1, a Bruhat comparison at each pair in Algorithm 7.5 gives a nonnegative difference of permutation monomials on real totally nonnegative matrices. Summing the paired differences yields the middle-split permanental inequality.",
+      "statement": "For an integer $n\\ge4$, set $t=\\lfloor n/2\\rfloor$. Let $A_n$ be the set of permutations $w\\in S_n$ whose first $t$ entries permute $\\{1,\\ldots,t\\}$ and whose remaining entries permute $\\{t+1,\\ldots,n\\}$. Let $B_n$ consist of the permutations $u\\in S_n$ for which $u_i$ and $i$ have the same parity. Take $f_n:A_n\\to B_n$ to be the map defined by Algorithm 7.5. Prove that for every $n\\ge4$ and every $w\\in A_n$, $w\\le f_n(w)$ in the strong Bruhat order.",
+      "title": "Bruhat comparison for the Pan–Skandera–Wang bijection (Conjecture 7.8)"
+    },
+    "zh": {
+      "contribution": "Lean 目标用一行记法复现算法 7.5，并以前缀秩判据表达每个适用阶数、每个源排列与其像之间的强 Bruhat 序比较。",
+      "credit": "Sihong Pan、Mark Skandera 和 Jiayuan Wang 在 2026 年论文中提出猜想 7.8，并在定理 7.7 陈述阶数不超过 13 的情形。TrureTuring 另有该猜想的完整形式化解答登记。",
+      "motivation": "由定理 7.1，算法 7.5 配对的排列一旦满足 Bruhat 序比较，相应单项式之差在实全非负矩阵上就非负。对这些差求和得到中点分割的积和式不等式。",
+      "statement": "对整数 $n\\ge4$，设 $t=\\lfloor n/2\\rfloor$。令 $A_n$ 为满足下列条件的排列 $w\\in S_n$ 的集合。前 $t$ 项是 $\\{1,\\ldots,t\\}$ 的一个排列，其余项是 $\\{t+1,\\ldots,n\\}$ 的一个排列。令 $B_n$ 为满足 $u_i$ 与 $i$ 同奇偶的排列 $u\\in S_n$ 的集合。取算法 7.5 定义的映射 $f_n:A_n\\to B_n$。证明对每个 $n\\ge4$ 和每个 $w\\in A_n$，在强 Bruhat 序下都有 $w\\le f_n(w)$。",
+      "title": "Pan–Skandera–Wang 双射的 Bruhat 序比较（猜想 7.8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-105620-BB48-PanSkanderaWangBruhatConjecture78",
+  "review_scope": {
+    "boundary_cases": "The four A₄ words use the explicit base table. The odd recursion begins at five and the even recursion at six. Both allow a terminal insertion with no suffix to swap.",
+    "correspondence": {
+      "conclusion": "The input is below or equal to its Algorithm 7.5 image in the strong Bruhat order. This means each prefix count at or above a fixed threshold for the input is at most the corresponding count for the image.",
+      "correspondence": "The two branches delete the maximum at its one-based position and insert it into the recursive image at the index in Algorithm 7.5. Step 2 and its diagram give the conjugate at size n−1. Rank comparisons at extra natural indices follow from both operands being permutations of equal size.",
+      "definitions": "The two-block Young subgroup is (7.3), the parity family is (7.5), and the reverse-complement conjugation is (7.6). Insertion and swapping are on p. 145, and the base table and recursive indices are on p. 146.",
+      "hypotheses": "The size is a natural number at least four and the input belongs to Aₙ. A full permutation of 1 through n whose first block permutes 1 through ⌊n/2⌋ necessarily has the prescribed complement block.",
+      "reviewer": "site-review-jPeUXvx7w7UjXwFLi38cVgHDCfunnf8uOzTDmUzIMec",
+      "scope": "The target covers the specified Algorithm 7.5 map for every size in its recursive domain. The abstract and §1 separately conjecture the matrix inequality at every initial split.",
+      "source_statement": "Conjecture 7.8 on printed p. 146 of arXiv:2606.13162v1 asserts w ≤ fₙ(w) for all sizes and all w in Aₙ. Algorithm 7.5 starts at n = 4. The range through thirteen is Theorem 7.7."
+    },
+    "dependencies": "The frozen target uses Mathlib list permutations and ranges and base Lean list operations. Its mathematical correspondence uses §7 of the paper and Björner and Brenti, Theorem 2.1.5.",
+    "domains": "One-line permutations of 1 through n with n ≥ 4, with source restricted to the two-block Young subgroup Aₙ. Prefix lengths and value thresholds are natural numbers.",
+    "nonvacuity": "The identity is in Aₙ at each admissible size. For every size the maximum can occupy any position in the second block, so the recursion tests substantive input variation.",
+    "preparer": "site-publication-c43d3d1e7c465c58ee965018df08f1a65ff1949d",
+    "reviewer": "site-review-jPeUXvx7w7UjXwFLi38cVgHDCfunnf8uOzTDmUzIMec",
+    "source_sha256": "4be6bd2c30c3caea599cf746660c5ef8a2b0633aa9a4ce152b615f0e62085c55",
+    "target_digest": "1b0bb416a2f6964a9c7632e82047ba1a3f5400f864df161e49cc8ec2d137c825"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sihong Pan",
+      "Mark Skandera",
+      "Jiayuan Wang"
+    ],
+    "locator": "arXiv:2606.13162v1, §7, Conjecture 7.8, printed p. 146 (PDF p. 8). Algorithm 7.5 and (7.7) are on the same page. See (7.3)–(7.6), pp. 144–145, for the domain, codomain and auxiliary maps.",
+    "path": "README.md",
+    "prior_credit": "Pan, Skandera and Wang define the map in Algorithm 7.5 and state Bruhat domination for n ≤ 13 in Theorem 7.7. The TrureTuring Blueprint records a proof for every n ≥ 4 in D5.S3.Combinatorics.PanSkanderaWangBruhat.result, using the strong Bruhat rank criterion.",
+    "revision": "c43d3d1e7c465c58ee965018df08f1a65ff1949d",
+    "sha256": "4be6bd2c30c3caea599cf746660c5ef8a2b0633aa9a4ce152b615f0e62085c55"
+  },
+  "source_digest": "4be6bd2c30c3caea599cf746660c5ef8a2b0633aa9a4ce152b615f0e62085c55",
+  "sources": {
+    "README.md": {
+      "sha256": "4be6bd2c30c3caea599cf746660c5ef8a2b0633aa9a4ce152b615f0e62085c55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Perm.Basic\nimport Mathlib.Data.List.Range\n\n/-- A one-line permutation of the integers from `1` through `n`. -/\ndef PSWBruhatTarget.IsPerm (n : ℕ) (w : List ℕ) : Prop :=\n  w.Perm (List.range' 1 n)\n\n/-- The Young subgroup in (7.3), with the first `⌊n/2⌋` values forming its first block. -/\ndef PSWBruhatTarget.A (n : ℕ) (w : List ℕ) : Prop :=\n  IsPerm n w ∧ (w.take (n / 2)).Perm (List.range' 1 (n / 2))\n\n/-- The number of values at least `q` among the first `p` entries. -/\ndef PSWBruhatTarget.rank (w : List ℕ) (p q : ℕ) : ℕ :=\n  ((w.take p).filter (fun v => decide (q ≤ v))).length\n\n/-- Strong Bruhat order, expressed by the prefix rank criterion. -/\ndef PSWBruhatTarget.BruhatLE (n : ℕ) (x y : List ℕ) : Prop :=\n  IsPerm n x ∧ IsPerm n y ∧ ∀ p q : ℕ, rank x p q ≤ rank y p q\n\n/-- Reverse the positions and replace each value `v` by `n + 1 - v`. -/\ndef PSWBruhatTarget.RU (n : ℕ) (w : List ℕ) : List ℕ :=\n  w.reverse.map (fun v => n + 1 - v)\n\ndef PSWBruhatTarget.swapPairs : List ℕ → List ℕ\n  | a :: b :: t => b :: a :: swapPairs t\n  | t => t\n\n/-- Insert the new maximum at position `q`, then swap successive pairs in the old suffix. -/\ndef PSWBruhatTarget.inss (q : ℕ) (w : List ℕ) : List ℕ :=\n  w.take (q - 1) ++ (w.length + 1) :: swapPairs (w.drop (q - 1))\n\n/-- The four base values from (7.7). -/\ndef PSWBruhatTarget.f4 (w : List ℕ) : List ℕ :=\n  if w = [1, 2, 3, 4] then [1, 2, 3, 4]\n  else if w = [1, 2, 4, 3] then [1, 4, 3, 2]\n  else if w = [2, 1, 3, 4] then [3, 2, 1, 4]\n  else if w = [2, 1, 4, 3] then [3, 4, 1, 2]\n  else w\n\n/-- Algorithm 7.5, with the recursive step at size `m + 1` deleting the maximum first. -/\ndef PSWBruhatTarget.f : ℕ → List ℕ → List ℕ\n  | 0 => id\n  | m + 1 => fun w =>\n      if m + 1 ≤ 4 then f4 w\n      else\n        let p := w.idxOf (m + 1) + 1\n        let a := w.eraseIdx (p - 1)\n        if m % 2 = 0 then inss (2 * (p - m / 2) - 1) (f m a)\n        else inss (2 * (p - m / 2 - 1)) (RU m (f m (RU m a)))\n\n/-- Pan–Skandera–Wang, Conjecture 7.8, over the domain of Algorithm 7.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ∀ w : List ℕ, PSWBruhatTarget.A n w →\n    PSWBruhatTarget.BruhatLE n w (PSWBruhatTarget.f n w)\n",
+    "state": "preparing",
+    "target_digest": "1b0bb416a2f6964a9c7632e82047ba1a3f5400f864df161e49cc8ec2d137c825"
+  },
+  "target_id": "proposition"
+}
