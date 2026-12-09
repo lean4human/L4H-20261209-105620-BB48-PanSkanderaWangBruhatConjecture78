@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-105620-BB48-PanSkanderaWangBruhatConjecture78",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge4$, set $t=\\lfloor n/2\\rfloor$. Let $A_n$ be the set of permutations $w\\in S_n$ whose first $t$ entries permute $\\{1,\\ldots,t\\}$ and whose remaining entries permute $\\{t+1,\\ldots,n\\}$. Let $B_n$ consist of the permutations $u\\in S_n$ for which $u_i$ and $i$ have the same parity. Take $f_n:A_n\\to B_n$ to be the map defined by Algorithm 7.5. Prove that for every $n\\ge4$ and every $w\\in A_n$, $w\\le f_n(w)$ in the strong Bruhat order.",
+          "title": "Bruhat comparison for the Pan–Skandera–Wang bijection (Conjecture 7.8)",
+          "value": "The comparison pairs the permanent expansion terms for the middle split with those for the parity split. By Theorem 7.1, each pair contributes a nonnegative monomial difference on every totally nonnegative matrix, yielding the inequality at $h=\\lfloor n/2\\rfloor$."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge4$，设 $t=\\lfloor n/2\\rfloor$。令 $A_n$ 为满足下列条件的排列 $w\\in S_n$ 的集合。前 $t$ 项是 $\\{1,\\ldots,t\\}$ 的一个排列，其余项是 $\\{t+1,\\ldots,n\\}$ 的一个排列。令 $B_n$ 为满足 $u_i$ 与 $i$ 同奇偶的排列 $u\\in S_n$ 的集合。取算法 7.5 定义的映射 $f_n:A_n\\to B_n$。证明对每个 $n\\ge4$ 和每个 $w\\in A_n$，在强 Bruhat 序下都有 $w\\le f_n(w)$。",
+          "title": "Pan–Skandera–Wang 双射的 Bruhat 序比较（猜想 7.8）",
+          "value": "此比较把中点分割的积和式展开项与奇偶分割的展开项配对。由定理 7.1，每对单项式之差在任意全非负矩阵上都非负，从而得到 $h=\\lfloor n/2\\rfloor$ 时的不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sihong Pan",
+          "Mark Skandera",
+          "Jiayuan Wang"
+        ],
+        "locator": "arXiv:2606.13162v1, §7, Conjecture 7.8, printed p. 146 (PDF p. 8). Algorithm 7.5 and (7.7) are on the same page. See (7.3)–(7.6), pp. 144–145, for the domain, codomain and auxiliary maps.",
+        "path": "README.md",
+        "prior_credit": "Pan, Skandera and Wang define the map in Algorithm 7.5 and state Bruhat domination for n ≤ 13 in Theorem 7.7. The TrureTuring Blueprint records a proof for every n ≥ 4 in D5.S3.Combinatorics.PanSkanderaWangBruhat.result, using the strong Bruhat rank criterion.",
+        "revision": "c43d3d1e7c465c58ee965018df08f1a65ff1949d",
+        "sha256": "4be6bd2c30c3caea599cf746660c5ef8a2b0633aa9a4ce152b615f0e62085c55"
+      },
+      "state": "preparing",
+      "target_digest": "1b0bb416a2f6964a9c7632e82047ba1a3f5400f864df161e49cc8ec2d137c825"
+    }
+  }
 }
