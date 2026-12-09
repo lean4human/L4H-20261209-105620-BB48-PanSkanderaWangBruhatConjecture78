@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 4 the two blocks have size two. At odd n = 2k+1 the first block has size k and the second size k+1.",
+      "clause": "source-domain",
+      "conclusion": "These tests are equivalent to the two-block Young subgroup Aₙ of equation (7.3). Every word in that subgroup satisfies both tests.",
+      "definitions": "IsPerm states that the whole word permutes the list [1,…,n]. The prefix test requires its first ⌊n/2⌋ entries to permute [1,…,⌊n/2⌋].",
+      "dependencies": "Equation (7.3) on printed p. 144 fixes the two blocks. Mathlib List.Perm, List.take and List.range' encode the full list and the prefix.",
+      "hypotheses": "The full permutation condition forces length n and makes the suffix the complement of the prescribed prefix, with no repetitions.",
+      "nonvacuity": "The identity permutation belongs to Aₙ for every n in scope, and any rearrangement within each block also belongs to Aₙ.",
+      "quantifiers": "The target tests membership for each one-line word w at each natural size n in the range of Algorithm 7.5.",
+      "scope_and_credit": "The source definition is Pan, Skandera and Wang's Aₙ on p. 144. Equation (7.4) defines the auxiliary longer-prefix family used in the even step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting size is four. The identity default is a total extension to words outside A₄, and sizes below four are outside the target domain.",
+      "clause": "base-map",
+      "conclusion": "Each input has exactly the image in (7.7). The four images exhaust B₄, the words with matching value and position parities.",
+      "definitions": "List equality selects the corresponding image in the four conditionals. The recursive definition invokes this table at size four.",
+      "dependencies": "Equation (7.7) on printed p. 146 supplies the table. Equation (7.5) on p. 145 specifies the parity family of its images.",
+      "hypotheses": "The two blocks of A₄ are [1,2] and [3,4]. Permuting each block produces exactly one of the four listed inputs.",
+      "nonvacuity": "Both block permutations at each of the two positions within a block are allowed, giving 2!·2! = 4 admissible words.",
+      "quantifiers": "At size four the universal comparison applies to every element of A₄, exactly the four inputs in the displayed table.",
+      "scope_and_credit": "The table is Algorithm 7.5 of the paper authors. The source comparison includes all four cases as the induction base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When s = n the old suffix is empty and the operation appends the maximum. The recursive rule includes this case when the input maximum is last.",
+      "clause": "insertion",
+      "conclusion": "The resulting list has length n, still contains each old value once, and adds n at position s. This is the insertion-swapping operation on printed p. 145.",
+      "definitions": "The code retains s−1 old entries, prepends the new maximum to the remaining suffix, and exchanges the old entries in pairs from the start of that suffix.",
+      "dependencies": "The insertion formulas on p. 145 and the indices on p. 146 determine the operation. Lean uses List.take, List.drop and the local swapPairs recursion.",
+      "hypotheses": "The recursive image has old length n−1. In both branches 1 ≤ s ≤ n and n−s is even, so the old suffix is partitioned into pairs.",
+      "nonvacuity": "For example, at old size six and s = 3 the paper gives 216435 ↦ 2174653, which is prefix 21, new maximum 7 and swapped suffix 4653.",
+      "quantifiers": "The operation is applied to the recursive image word at its branch-specific one-based position s.",
+      "scope_and_credit": "Algorithm 7.5 uses insertion positions of the same parity as the new maximum. The displayed insertion on p. 145 extends to the terminal position required by the algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first odd step is n = 5. The insertion position ranges from 1 to n in steps of two, and the suffix has even size.",
+      "clause": "odd-step",
+      "conclusion": "The branch inserts n in position 2(r−k)−1 into the recursive image and swaps its old suffix exactly as in step 1(c).",
+      "definitions": "idxOf plus one is the position r of the unique maximum. eraseIdx removes it at the corresponding zero-based index. With m even, m/2 is k.",
+      "dependencies": "Algorithm 7.5 steps 1(a)–(c) and (7.3) give the parity test, arithmetic and admissible smaller source word.",
+      "hypotheses": "The maximum lies in the second block, so k+1 ≤ r ≤ n. Deletion leaves the first block unchanged and yields an element of Aₙ₋₁.",
+      "nonvacuity": "At every odd size, the identity realizes r = n, and moving the maximum to the front of the second block realizes r = k+1.",
+      "quantifiers": "The branch applies to every odd size n ≥ 5 and each w in Aₙ. Its recursive call has size m = n−1.",
+      "scope_and_credit": "The odd branch is part of the specified map of Pan, Skandera and Wang. It does not assert existence of a separately chosen map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the smaller size is five and the position is 2, 4 or 6. At any even size the terminal insertion uses the empty suffix.",
+      "clause": "even-step",
+      "conclusion": "The insertion position is 2(r−k−1), as in step 2(d). Reversing and complementing before and after fₘ reproduces the prescribed conjugation.",
+      "definitions": "RU reverses positions and replaces v by m+1−v. Applying it on both sides of the recursive f implements the conjugate in equation (7.6).",
+      "dependencies": "Equations (7.4) and (7.6), Proposition 7.2 on p. 145 and Algorithm 7.5 with its diagram on p. 146 determine the sizes.",
+      "hypotheses": "The maximum occurs at r ≥ k+2, and deletion leaves the first k+1 values as the longer initial block of the size-m auxiliary family. RU sends that family to Aₘ.",
+      "nonvacuity": "The second block contains at least one position and every position in that block can contain the maximum, so each prescribed even index is attained.",
+      "quantifiers": "The branch applies to every even size n ≥ 6 and every input in Aₙ. Both reverse-complements act at the smaller size m = n−1.",
+      "scope_and_credit": "The diagram and the recursive call at size n−1 fix the inconsistent family subscripts n printed in steps 2(b)–(c). The frozen text and Lean use size n−1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 0 both counts are zero. At p ≥ n both full-word counts agree. Threshold q = 0 counts each prefix in full and q > n gives zero.",
+      "clause": "strong-bruhat",
+      "conclusion": "The strong Bruhat criterion gives x ≤ y exactly when the upper-threshold counts of x are at most those of y at every tested prefix.",
+      "definitions": "Filtering the first p entries by q ≤ v and taking their length counts entries at or above q. IsPerm restricts both operands to Sₙ.",
+      "dependencies": "Björner and Brenti's Theorem 2.1.5 gives this rank criterion. The paper uses the same Bruhat order for its monomial comparison in Theorem 7.1.",
+      "hypotheses": "The order applies to two permutations of the same size. The target supplies w and the specific image fₙ(w) as the first and second operand.",
+      "nonvacuity": "For w = 1243 and f₄(w) = 1432 the prefix length two and threshold four give counts zero and one, respectively, checking orientation.",
+      "quantifiers": "For each operand pair the target checks every natural prefix length p and threshold q. This contains all indices from 1 to n in the rank criterion.",
+      "scope_and_credit": "The order comparator preserves the direction of Conjecture 7.8. Theorem 7.1 attributes the corresponding monomial-difference criterion to Drake, Gerrish and Skandera.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base case n = 4 and both parities thereafter are included. Theorem 7.7 states the initial range through n = 13, which the target extends without a size ceiling.",
+      "clause": "conjecture",
+      "conclusion": "Each input is below or equal to its own image in the strong Bruhat order. The target asks the positive direction and uses the order on Sₙ.",
+      "definitions": "Algorithm 7.5 fixes fₙ from the table and the two recursion branches. Its parity-preserving codomain Bₙ is the background in (7.5).",
+      "dependencies": "Conjecture 7.8 follows Theorem 7.7 on printed p. 146. The frozen map and order definitions provide the terms of the target.",
+      "hypotheses": "Membership in Aₙ is the sole word premise, and the size guard gives the entire range of the algorithm from its explicit starting size.",
+      "nonvacuity": "Every n ≥ 4 admits the identity source word. A₂ and A₃ are outside the stated range of Algorithm 7.5.",
+      "quantifiers": "The target universally quantifies natural sizes n ≥ 4 and one-line words w in Aₙ. The chosen function is the recursive f at that size.",
+      "scope_and_credit": "The 2026 paper credits Sihong Pan, Mark Skandera and Jiayuan Wang for the conjecture and its finite range. TrureTuring separately records a full formal solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 7.7 states the comparison through thirteen. Conjecture 7.8 extends the comparison to every size of the map.",
+      "clause": "source-attribution",
+      "conclusion": "The numbered assertion is the comparison w ≤ fₙ(w). The paper uses this comparison to motivate the balanced split permanental inequality.",
+      "definitions": "The author names and title match the title page. The target comment identifies the numbered conjecture and map from printed p. 146.",
+      "dependencies": "The title page confirms EPTCS 445, 2026, pp. 139–147 and the DOI. The catalog citation fixes arXiv version v1.",
+      "hypotheses": "The source's context consists of the per-size domain Aₙ and the recursive construction which starts with f₄.",
+      "nonvacuity": "The proof obligation includes unbounded sizes past the finite initial range declared in the preceding theorem.",
+      "quantifiers": "The cited conjecture quantifies over all sizes of the recursive map and over all source permutations of each size.",
+      "scope_and_credit": "The paper supplies the conjecture and the finite-range statement with proof omitted. TrureTuring supplies the separate repository-derived formal argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e2d66acd0e8ebb1b54597e442528cb185e5992f02458a2160b1077d3ac873b4",
+  "repository": "lean4human/L4H-20261209-105620-BB48-PanSkanderaWangBruhatConjecture78",
+  "reviewer_operation": "site-review-jPeUXvx7w7UjXwFLi38cVgHDCfunnf8uOzTDmUzIMec",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and Conjecture 7.8 give the same unbounded comparison. Equations (7.3)–(7.6) and Algorithm 7.5 give its source family, image family, conjugation and recursive map, including the four starting values. In steps 2(b)–(c) the smaller size shown by the diagram and the deletion of the maximum is n−1. The insertion expressions yield s = 2r−n in both branches and allow appending at r = n. The prefix rank criterion expresses the strong Bruhat comparison in the original direction. Rank indices outside 1 through n give equal counts for permutations of the same size. The return word membership in Bₙ is a property of the specified map: insertion positions have parity n, and the one-position shift combined with a pair swap maintains old value-position parity. Reverse-complementation maintains that parity for the smaller word and identifies the auxiliary source family. The comparison is the complete obligation of Conjecture 7.8. The inequality for every initial split is a separate conjecture in the abstract and §1.",
+  "source_digest": "4be6bd2c30c3caea599cf746660c5ef8a2b0633aa9a4ce152b615f0e62085c55",
+  "target_id": "proposition"
+}
